@@ -37,6 +37,7 @@ export interface ProjectItem {
   liveUrl?: string;
   liveUrlLabel?: string;
   image: string;
+  gallery?: { label: string; src: string }[];
   stars?: number;
   isFlagship?: boolean;
   isFeatured: boolean;
@@ -164,14 +165,14 @@ export const defaultPortfolioData: PortfolioData = {
     headlinePrefix: 'Turning',
     headlineCropWord: 'Ideas',
     headlineSuffix: 'Into Digital Reality',
-    bio: 'I am Soulaimane Ben Louaret, a 3rd-year Computer Science student at Universidad de Castilla-La Mancha (ESII Albacete). Having cleared 100% of coursework in Years 1 & 2, I engineer high-performance systems tools, reverse-engineer Nintendo Switch archives (nup-extractor · 60+ stars), and craft modern full-stack web platforms (FrameVault).',
+    bio: 'I am Soulaimane Ben Louaret, a 3rd-year Computer Science student at Universidad de Castilla-La Mancha (ESII Albacete). Having cleared 100% of coursework in Years 1 & 2, I engineer high-performance Rust systems tools (nup-extractor · 95+ stars), WebGL2 experiences (Glowing Lilies), and full-stack web platforms (FrameVault & Cognitia).',
     avatarUrl: '/images/soulaimane-3d.png?v=3',
     metrics: [
       {
         id: 'metric-1',
-        value: '60+',
+        value: '95+',
         label: 'Stars on nup-extractor',
-        subtext: 'Flagship Tool',
+        subtext: 'Flagship Rust Tool',
         color: '#FF0000'
       },
       {
@@ -203,38 +204,77 @@ export const defaultPortfolioData: PortfolioData = {
       repoName: 'nup-extractor',
       num: '01',
       title: 'nup-extractor',
-      category: 'Systems & Native Desktop',
-      badge: 'Flagship Tool · 65+ Stars',
+      category: 'Rust Systems & Liquid Glass UI',
+      badge: 'Flagship Tool · 95+ Stars',
       badgeColor: 'border-[#FF0000]/60 text-[#FF0000] bg-[#3D0000]/40',
-      oneLiner: 'Native desktop GUI for inspecting, exploring, verifying, and extracting Nintendo Switch 1 & 2 clean-room (.nup) container archives.',
-      description: 'High-performance native desktop tool built for deep inspection and clean-room extraction of Nintendo Switch 1 and next-generation Switch 2 (.nup) container archives. Features hierarchical tree browsing, SHA-256 integrity verification, automated file-type deduction, and selective extraction.',
-      tech: ['C#', '.NET 10', 'Avalonia / WPF', 'Reverse Engineering', 'Python', 'Win32'],
+      oneLiner: 'Native Windows & Linux desktop tool in Rust to extract, inspect, verify, browse, and repack Nintendo Switch 1 & 2 (.nup) archives.',
+      description: 'Fast, native Windows & Linux desktop tool engineered in Rust with a Liquid Glass & Orb Morph UI for extracting, inspecting, verifying, and repacking Nintendo Switch 1 & 2 (.nup) game archives (Base games, Updates, and DLCs).',
+      tech: ['Rust', 'Liquid Glass UI', 'Windows & Linux', 'Reverse Engineering', 'SHA-256'],
       features: [
-        'Dual Switch 1 & 2 clean-room .nup format support',
-        'Hierarchical virtual tree archive browser',
+        'Dual Switch 1 & 2 clean-room .nup extraction & repacking',
+        'Liquid Glass & Orb Morph interactive desktop UI',
         'Instant cryptographic verification (SHA-256)',
-        'Selective sub-asset extraction & zero-copy decompression'
+        'Supports Base games, Updates, and DLCs'
       ],
       githubUrl: 'https://github.com/SPIN0ZAi/nup-extractor',
       liveUrl: 'https://spin0zai.github.io/nup-extractor/',
-      liveUrlLabel: 'Showcase',
-      image: '/images/nup-extractor.png',
-      stars: 65,
+      liveUrlLabel: 'Website & Demo',
+      image: 'https://raw.githubusercontent.com/SPIN0ZAi/nup-extractor/main/pictures/liquid-glass-expanded.png',
+      gallery: [
+        { label: 'Liquid Glass UI', src: 'https://raw.githubusercontent.com/SPIN0ZAi/nup-extractor/main/pictures/liquid-glass-expanded.png' },
+        { label: 'Extract Modal', src: 'https://raw.githubusercontent.com/SPIN0ZAi/nup-extractor/main/pictures/liquid-glass-extract-modal.png' },
+        { label: 'Orb Morph Demo', src: 'https://raw.githubusercontent.com/SPIN0ZAi/nup-extractor/main/pictures/orb-morph-demo.gif' },
+        { label: 'Extractor UI', src: 'https://raw.githubusercontent.com/SPIN0ZAi/nup-extractor/main/pictures/extractor-main-UI.png' }
+      ],
+      stars: 95,
       isFlagship: true,
       isFeatured: true,
       priority: 1
     },
     {
+      id: 'glowing-lilies',
+      repoName: 'glowing-lilies',
+      num: '02',
+      title: 'Glowing Lilies',
+      category: 'WebGL2 & GLSL Shaders Studio',
+      badge: 'WebGL2 Luminous Studio · Live',
+      badgeColor: 'border-[#FF0000]/60 text-[#FF0000] bg-[#3D0000]/40',
+      oneLiner: 'WebGL2 luminous gift studio: 13 3D flower & occasion themes, 143-language bloom & zoom rose (3 styles), 734 ASCII worlds, and photo animator.',
+      description: 'Zero-dependency WebGL2 & GLSL ES 3.00 interactive studio rendering 13 procedural 3D flower and occasion themes, a 143-language bloom & zoom rose with 3 distinct styles, 734 ASCII worlds, and a real-time photo animator.',
+      tech: ['WebGL2', 'GLSL ES 3.00', 'JavaScript', '3D Shaders', 'Procedural Art'],
+      features: [
+        '13 procedural 3D flower & occasion themes (Lilies, Rose Stardust, Sakura, Lotus)',
+        '143-language bloom & zoom rose with 3 visual styles',
+        '734 interactive ASCII worlds & real-time photo animator',
+        'Responsive desktop & mobile WebGL2 rendering'
+      ],
+      githubUrl: 'https://github.com/SPIN0ZAi/glowing-lilies',
+      liveUrl: 'https://glowing-lilies.vercel.app/',
+      liveUrlLabel: 'Live Demo',
+      image: 'https://raw.githubusercontent.com/SPIN0ZAi/glowing-lilies/main/docs/assets/lilies.webp',
+      gallery: [
+        { label: 'Lilies', src: 'https://raw.githubusercontent.com/SPIN0ZAi/glowing-lilies/main/docs/assets/lilies.webp' },
+        { label: 'Rose Stardust', src: 'https://raw.githubusercontent.com/SPIN0ZAi/glowing-lilies/main/docs/assets/rose-stardust.webp' },
+        { label: 'Grand Bouquet', src: 'https://raw.githubusercontent.com/SPIN0ZAi/glowing-lilies/main/docs/assets/grand-bouquet.webp' },
+        { label: 'ASCII Aurora', src: 'https://raw.githubusercontent.com/SPIN0ZAi/glowing-lilies/main/docs/assets/ascii-aurora.webp' },
+        { label: 'Studio', src: 'https://raw.githubusercontent.com/SPIN0ZAi/glowing-lilies/main/docs/assets/studio.webp' }
+      ],
+      stars: 3,
+      isFlagship: false,
+      isFeatured: true,
+      priority: 2
+    },
+    {
       id: 'framevault',
       repoName: 'FrameVault',
-      num: '02',
+      num: '03',
       title: 'FrameVault',
       category: 'Full-Stack Web Ecosystem',
       badge: "Flagship Web App · Life's Biggest Project",
       badgeColor: 'border-[#FF0000]/60 text-[#FF0000] bg-[#3D0000]/40',
       oneLiner: 'Social movie-tracking platform where users log films, rate them, write reviews, and build personal watchlists.',
       description: 'Comprehensive full-stack social film-tracking and cinephile ecosystem. Designed and engineered as a modern flagship application with instantaneous movie search, rich social activity feeds, personalized film diaries, review interactions, and watchlist curation backed by Supabase and PostgreSQL.',
-      tech: ['Next.js 15', 'TypeScript', 'Prisma ORM', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'TMDB API'],
+      tech: ['Next.js 16', 'TypeScript', 'Prisma ORM', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'TMDB API'],
       features: [
         'Movie logging, diary tracking, and precision 5-star ratings',
         'Personalized watchlists with public profile sharing',
@@ -244,63 +284,103 @@ export const defaultPortfolioData: PortfolioData = {
       githubUrl: 'https://github.com/SPIN0ZAi/FrameVault',
       liveUrl: 'https://frame-vault-xi.vercel.app',
       liveUrlLabel: 'Live App',
-      image: '/images/framevault-home.jpg',
+      image: 'https://raw.githubusercontent.com/SPIN0ZAi/FrameVault/main/docs/screenshots/home-hero.png',
+      gallery: [
+        { label: 'Home Hero', src: 'https://raw.githubusercontent.com/SPIN0ZAi/FrameVault/main/docs/screenshots/home-hero.png' },
+        { label: 'Movie Detail', src: 'https://raw.githubusercontent.com/SPIN0ZAi/FrameVault/main/docs/screenshots/movie-detail.png' },
+        { label: 'Profile', src: 'https://raw.githubusercontent.com/SPIN0ZAi/FrameVault/main/docs/screenshots/profile.png' },
+        { label: 'Diary', src: 'https://raw.githubusercontent.com/SPIN0ZAi/FrameVault/main/docs/screenshots/diary.png' }
+      ],
       stars: 1,
       isFlagship: true,
-      isFeatured: true,
-      priority: 2
-    },
-    {
-      id: 'switch-1-extractor',
-      repoName: 'Switch-1-extractor',
-      num: '03',
-      title: 'Switch-1-extractor',
-      category: 'Systems Software & High Performance',
-      badge: 'Systems Tool · Memory-Safe',
-      badgeColor: 'border-[#FF0000]/60 text-[#FF0000] bg-[#3D0000]/40',
-      oneLiner: 'Memory-safe systems tool in Rust for parsing and unpacking Nintendo Switch 1 title packages (NCA, NSP, XCI).',
-      description: 'High-performance systems software written in Rust for decoding and extracting Nintendo Switch 1 container formats (NSP, XCI, NCA). Implements BKTR delta fragment merging, direct crypto AES-XTS verification, zero-copy buffer streaming, and automated header deduction.',
-      tech: ['Rust', 'Systems Programming', 'Reverse Engineering', 'Cryptography', 'BKTR', 'AES-XTS'],
-      features: [
-        'Zero-copy streaming pipeline for multi-gigabyte title archives',
-        'BKTR delta fragment decompression and base patch reconstruction',
-        'Deterministic cryptographic verification with memory-safety guarantees',
-        'Fast CLI with detailed partition layout and header reports'
-      ],
-      githubUrl: 'https://github.com/SPIN0ZAi/Switch-1-extractor',
-      liveUrl: 'https://spin0zai.github.io/Switch-1-extractor/',
-      liveUrlLabel: 'Showcase',
-      image: '/images/switch-1-extractor.png',
-      stars: 0,
-      isFlagship: false,
       isFeatured: true,
       priority: 3
     },
     {
-      id: 'cognitia',
-      repoName: 'Cognitia',
+      id: 'switch-1-extractor',
+      repoName: 'Switch-1-extractor',
       num: '04',
-      title: 'Cognitia',
-      category: 'Full-Stack Educational Workbench',
-      badge: 'Academic Platform · Intelligent Systems',
+      title: 'Switch-1-extractor',
+      category: 'Systems Engineering in Rust',
+      badge: 'Systems Tool · Memory-Safe',
       badgeColor: 'border-[#FF0000]/60 text-[#FF0000] bg-[#3D0000]/40',
-      oneLiner: 'Authoritative educational workbench and algorithm visualizer for UCLM Intelligent Systems coursework.',
-      description: 'A dedicated educational platform built for students and faculty in Intelligent Systems at UCLM. Visualizes graph searches (A*, BFS, DFS, Dijkstra), heuristic evaluation spaces, and knowledge representation models through an interactive WebGL & React UI.',
-      tech: ['TypeScript', 'React 18', 'Tailwind CSS', 'Vite', 'Heuristic Algorithms', 'Graph Theory'],
+      oneLiner: 'High-performance native Windows app in Rust for inspecting, decrypting, and extracting Nintendo Switch 1 archives (NSP, NSZ, XCI, XCZ, NCA).',
+      description: 'High-performance systems software written in Rust for decoding and extracting Nintendo Switch 1 container formats (NSP, NSZ, XCI, XCZ, NCA). Implements BKTR delta fragment merging, direct AES-XTS verification, zero-copy buffer streaming, and structured DLC extraction.',
+      tech: ['Rust', 'Windows API', 'Reverse Engineering', 'Cryptography', 'BKTR', 'AES-XTS'],
       features: [
-        'Step-by-step heuristic search visualizer (A*, Greedy, Hill Climbing)',
-        'Interactive state-space graph builder with custom cost heuristics',
-        'Real-time algorithm performance metrics & branch factor comparison',
-        'Exportable study notes and structured problem set solutions'
+        'Zero-copy streaming pipeline for multi-gigabyte title archives',
+        'BKTR delta fragment decompression and base patch reconstruction',
+        'Deterministic cryptographic verification with memory-safety guarantees',
+        'Automated metadata detection and structured DLC extraction'
       ],
-      githubUrl: 'https://github.com/SPIN0ZAi/Cognitia',
-      liveUrl: 'https://cognitia-kappa.vercel.app',
-      liveUrlLabel: 'Live App',
-      image: '/images/cognitia.jpg',
-      stars: 1,
+      githubUrl: 'https://github.com/SPIN0ZAi/Switch-1-extractor',
+      liveUrl: 'https://spin0zai.github.io/Switch-1-extractor/',
+      liveUrlLabel: 'Website & Demo',
+      image: 'https://raw.githubusercontent.com/SPIN0ZAi/Switch-1-extractor/main/pictures/extractor-main-UI.png',
+      gallery: [
+        { label: 'Main UI', src: 'https://raw.githubusercontent.com/SPIN0ZAi/Switch-1-extractor/main/pictures/extractor-main-UI.png' },
+        { label: 'Empty State UI', src: 'https://raw.githubusercontent.com/SPIN0ZAi/Switch-1-extractor/main/pictures/extractor-empty-UI.png' }
+      ],
+      stars: 3,
       isFlagship: false,
       isFeatured: true,
       priority: 4
+    },
+    {
+      id: 'cognitia',
+      repoName: 'Cognitia',
+      num: '05',
+      title: 'Cognitia',
+      category: 'AI Search & Metaheuristics Lab',
+      badge: '39 Interactive Visualizers · Live',
+      badgeColor: 'border-[#FF0000]/60 text-[#FF0000] bg-[#3D0000]/40',
+      oneLiner: 'Interactive AI Search, Reinforcement Learning & Metaheuristics Lab — 10 curriculum units, 39 visualizers, and a playable AI Chase arcade.',
+      description: 'Interactive AI Search, Reinforcement Learning & Metaheuristics Lab built with React 19, TypeScript & KaTeX. Features 10 curriculum units, 39 interactive algorithm visualizers, and a playable AI Chase arcade for UCLM Intelligent Systems.',
+      tech: ['React 19', 'TypeScript', 'Vite 8', 'KaTeX', 'AI Search', 'Reinforcement Learning'],
+      features: [
+        '39 interactive visualizers for AI Search, RL & Metaheuristics',
+        '10 full curriculum units with mathematical KaTeX derivations',
+        'Playable AI Chase arcade with heuristic benchmarks',
+        'Zero-backend client-side execution'
+      ],
+      githubUrl: 'https://github.com/SPIN0ZAi/Cognitia',
+      liveUrl: 'https://cognitia-kappa.vercel.app',
+      liveUrlLabel: 'Live Lab',
+      image: 'https://raw.githubusercontent.com/SPIN0ZAi/Cognitia/main/docs/assets/cognitia-home.png',
+      gallery: [
+        { label: 'Cognitia Home', src: 'https://raw.githubusercontent.com/SPIN0ZAi/Cognitia/main/docs/assets/cognitia-home.png' }
+      ],
+      stars: 1,
+      isFlagship: false,
+      isFeatured: true,
+      priority: 5
+    },
+    {
+      id: 'emupresence',
+      repoName: 'EmuPresence-Rich-Presence-for-Discord',
+      num: '06',
+      title: 'EmuPresence Rich Presence',
+      category: 'Windows System Tray Utility',
+      badge: 'Emulator RPC · Python',
+      badgeColor: 'border-[#FF0000]/60 text-[#FF0000] bg-[#3D0000]/40',
+      oneLiner: 'Unified Discord Rich Presence for Windows emulators (PCSX2, RPCS3, DuckStation) with automatic game art & state detection.',
+      description: 'Unified Discord Rich Presence integration supporting retro and modern console emulators (PCSX2, RPCS3, DuckStation). Runs quietly in the Windows system tray, detects the active emulator automatically, and updates Discord Rich Presence with game art and live state.',
+      tech: ['Python', 'Discord RPC', 'Process Hooking', 'System Tray'],
+      features: [
+        'Real-time emulator detection (PCSX2, RPCS3, DuckStation)',
+        'Automated game box-art resolution & live status',
+        'Low-overhead Windows system tray execution'
+      ],
+      githubUrl: 'https://github.com/SPIN0ZAi/EmuPresence-Rich-Presence-for-Discord',
+      image: 'https://raw.githubusercontent.com/SPIN0ZAi/EmuPresence-Rich-Presence-for-Discord/main/assets/preview_game.png',
+      gallery: [
+        { label: 'In-Game RPC', src: 'https://raw.githubusercontent.com/SPIN0ZAi/EmuPresence-Rich-Presence-for-Discord/main/assets/preview_game.png' },
+        { label: 'Idle RPC', src: 'https://raw.githubusercontent.com/SPIN0ZAi/EmuPresence-Rich-Presence-for-Discord/main/assets/preview_idle.png' }
+      ],
+      stars: 1,
+      isFlagship: false,
+      isFeatured: true,
+      priority: 6
     },
     {
       id: 'data-structures-visualizer',
@@ -346,20 +426,6 @@ export const defaultPortfolioData: PortfolioData = {
       isFeatured: false
     },
     {
-      id: 'emupresence',
-      repoName: 'EmuPresence-Rich-Presence-for-Discord',
-      title: 'EmuPresence Rich Presence',
-      category: 'Tools & Utilities',
-      description: 'Unified Discord Rich Presence integration supporting retro and modern console emulators (PCSX2, RPCS3, DuckStation) with automated game detection.',
-      tech: ['Python', 'Discord RPC', 'Process Hooking', 'System Tray'],
-      features: ['Real-time emulator detection', 'Automated game box-art resolution', 'Low-overhead background tray execution'],
-      oneLiner: 'System tray Discord Rich Presence for PlayStation & retro emulators.',
-      githubUrl: 'https://github.com/SPIN0ZAi/EmuPresence-Rich-Presence-for-Discord',
-      image: '/images/emupresence.png',
-      stars: 1,
-      isFeatured: false
-    },
-    {
       id: 'pdf-toolkit',
       repoName: 'PDF-Toolkit---Free-PDF-Image-Tools',
       title: 'PDF Toolkit Web',
@@ -369,7 +435,25 @@ export const defaultPortfolioData: PortfolioData = {
       features: ['100% client-side privacy guarantee', 'PDF merge, split, and page extraction', 'Zero external server dependencies'],
       oneLiner: 'Client-side privacy-first PDF utility suite with zero server uploads.',
       githubUrl: 'https://github.com/SPIN0ZAi/PDF-Toolkit---Free-PDF-Image-Tools',
+      liveUrl: 'https://pdf-toolkit-free-pdf-image-tools.vercel.app',
+      liveUrlLabel: 'Live App',
       image: '/images/pdf-toolkit.png',
+      stars: 0,
+      isFeatured: false
+    },
+    {
+      id: 'preplab-distribuidos',
+      repoName: 'preplab-distribuidos',
+      title: 'PrepLab Distribuidos',
+      category: 'Web & Distributed Systems',
+      description: 'Interactive exam preparation platform for Distributed Systems (Docker, gRPC, .NET concurrency, RabbitMQ) with 200 verified questions and SVG analytics.',
+      tech: ['Python', 'Web Platform', 'Docker', 'gRPC', '.NET', 'RabbitMQ'],
+      features: ['200 verified exam questions (4x50)', 'Zero-dependency SVG analytics', 'Detailed technical explanations'],
+      oneLiner: 'Interactive Distributed Systems exam prep platform with SVG analytics.',
+      githubUrl: 'https://github.com/SPIN0ZAi/preplab-distribuidos',
+      liveUrl: 'https://preplab-distribuidos.vercel.app',
+      liveUrlLabel: 'Live App',
+      image: '/images/data-structures-visualizer.png',
       stars: 0,
       isFeatured: false
     },
@@ -543,7 +627,7 @@ export const defaultPortfolioData: PortfolioData = {
         id: 'ach-1',
         num: '1',
         title: 'nup-extractor Open-Source Recognition',
-        description: 'Authored the premier native GUI for Nintendo Switch 1 & 2 clean-room (.nup) container archives, growing past 60+ stars and widespread community adoption.'
+        description: 'Authored the premier native Rust GUI with Liquid Glass UI for Nintendo Switch 1 & 2 clean-room (.nup) container archives, growing past 95+ stars and widespread community adoption.'
       },
       {
         id: 'ach-2',
@@ -813,8 +897,12 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
           '/images/c-scheduler.png': '/images/task-scheduling.png',
         };
 
+        const hasAuditProjects =
+          Array.isArray(parsed.projects) &&
+          parsed.projects.some((p: any) => p.id === 'glowing-lilies');
+
         let projects = defaultPortfolioData.projects;
-        if (Array.isArray(parsed.projects) && parsed.projects.length >= 12) {
+        if (hasAuditProjects) {
           projects = parsed.projects.map((p: any) => ({
             ...p,
             image: imageFixes[p.image] || p.image || '/images/nup-extractor.png'
@@ -838,6 +926,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
           hero: {
             ...defaultPortfolioData.hero,
             ...(parsed.hero || {}),
+            metrics: hasAuditProjects ? (parsed.hero?.metrics || defaultPortfolioData.hero.metrics) : defaultPortfolioData.hero.metrics,
             avatarUrl: migrateAvatar(parsed.hero?.avatarUrl),
             outlineText: parsed.hero?.outlineText || 'SOULAIMANE',
           },

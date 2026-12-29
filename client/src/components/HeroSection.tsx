@@ -9,7 +9,7 @@ export default function HeroSection() {
   const { data } = usePortfolio();
   const hero = data.hero;
 
-  const [starCount, setStarCount] = useState<number>(60);
+  const [starCount, setStarCount] = useState<number>(95);
 
   // Parse headline suffix cleanly into Line 1 ending and Line 2 (prevents any duplication)
   const parseHeadlineSuffix = (suffix: string) => {
@@ -41,7 +41,7 @@ export default function HeroSection() {
           setStarCount(ghData.stargazers_count);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const scrollTo = (id: string) => {
@@ -71,10 +71,10 @@ export default function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* Left Column: Headline, Bio & CTAs */}
           <div className="lg:col-span-7 space-y-8 text-left z-10">
-            
+
             {/* Availability Pill */}
             <motion.div
               initial={{ opacity: 0, y: -10 }}
@@ -157,7 +157,7 @@ export default function HeroSection() {
 
           {/* Right Column: Giant Typographic Outline + 3D Animated Character */}
           <div className="lg:col-span-5 relative flex items-center justify-center">
-            
+
             {/* Giant Background Typographic Outline */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none -z-0 overflow-visible">
               <span className="font-heading font-black text-[65px] sm:text-[95px] lg:text-[120px] xl:text-[130px] text-transparent tracking-tighter opacity-15 [-webkit-text-stroke:2px_#ffffff] uppercase text-center whitespace-nowrap select-none pointer-events-none">

@@ -34,6 +34,7 @@ interface FeaturedProject {
   liveUrl?: string;
   liveUrlLabel?: string;
   image: string;
+  gallery?: { label: string; src: string }[];
   stars?: number;
   isFlagship?: boolean;
 }
@@ -338,7 +339,7 @@ export default function ProjectsSection() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [showAllOtherProjects, setShowAllOtherProjects] = useState(false);
-  const [frameVaultImg, setFrameVaultImg] = useState('/images/framevault-home.jpg');
+  const [activeGalleryImg, setActiveGalleryImg] = useState<Record<string, string>>({});
 
   // Keep in sync with custom context changes
   useEffect(() => {
@@ -483,7 +484,7 @@ export default function ProjectsSection() {
                     {/* Picture Preview */}
                     <div className="relative aspect-[16/10] overflow-hidden bg-black cursor-pointer" onClick={() => toggleFeaturedExpand(project.id)}>
                       <img
-                        src={project.id === 'framevault' ? frameVaultImg : project.image}
+                        src={activeGalleryImg[project.id] || project.image}
                         alt={project.title}
                         loading="lazy"
                         className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
@@ -499,32 +500,6 @@ export default function ProjectsSection() {
                           </span>
                         )}
                       </div>
-
-                      {/* FrameVault Interactive View Tabs (only on FrameVault card) */}
-                      {project.id === 'framevault' && (
-                        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-center gap-1.5 z-20">
-                          {[
-                            { label: 'Hero', src: '/images/framevault-home.jpg' },
-                            { label: 'Profile', src: '/images/framevault-profile.jpg' },
-                            { label: 'Movie', src: '/images/framevault-movie.jpg' }
-                          ].map((tab) => (
-                            <button
-                              key={tab.src}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setFrameVaultImg(tab.src);
-                              }}
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold backdrop-blur-md transition-all ${
-                                frameVaultImg === tab.src
-                                  ? 'bg-[#FF0000] text-white font-bold shadow-md shadow-[#FF0000]/40'
-                                  : 'bg-black/85 text-zinc-300 hover:text-white border border-[#3D0000]'
-                              }`}
-                            >
-                              {tab.label}
-                            </button>
-                          ))}
-                        </div>
-                      )}
                     </div>
                   </div>
 
@@ -571,11 +546,17 @@ export default function ProjectsSection() {
                       onClick={() => toggleFeaturedExpand(project.id)}
                       className="w-full py-2 px-3 rounded-xl bg-black/60 border border-[#3D0000] hover:border-[#FF0000]/40 flex items-center justify-between text-xs font-mono text-zinc-300 hover:text-white transition-colors"
                     >
-                      <span>{isExpanded ? 'Hide Details' : 'View Project Details'}</span>
+                      <span>
+                        {isExpanded
+                          ? 'Hide Details'
+                          : project.gallery && project.gallery.length > 1
+                            ? `View Details & ${project.gallery.length} Previews`
+                            : 'View Project Details'}
+                      </span>
                       <ChevronDown className={`w-4 h-4 text-[#FF0000] transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
                     </button>
 
-                    {/* Expandable Description Area */}
+                    {/* Expandable Description & Screenshot Gallery Area */}
                     <AnimatePresence>
                       {isExpanded && (
                         <motion.div
@@ -583,8 +564,46 @@ export default function ProjectsSection() {
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.3 }}
-                          className="space-y-4 pt-2 border-t border-[#3D0000]"
+                          className="space-y-4 pt-2 border-t border-[#3D0000] overflow-hidden"
                         >
+                          {/* Compact Interactive Screenshot / Demo Gallery */}
+                          {project.gallery && project.gallery.length > 0 && (
+                            <div className="space-y-2">
+                              <p className="text-[11px] font-mono uppercase font-bold text-zinc-400">
+                                // Screenshots &amp; Demos (Click to Preview):
+                              </p>
+                              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                                {project.gallery.map((item) => {
+                                  const isSelected = (activeGalleryImg[project.id] || project.image) === item.src;
+                                  return (
+                                    <button
+                                      key={item.src}
+                                      type="button"
+                                      onClick={() =>
+                                        setActiveGalleryImg((prev) => ({ ...prev, [project.id]: item.src }))
+                                      }
+                                      className={`group/thumb relative aspect-[16/10] rounded-lg overflow-hidden border transition-all text-left ${
+                                        isSelected
+                                          ? 'border-[#FF0000] ring-1 ring-[#FF0000]/60'
+                                          : 'border-[#3D0000] hover:border-[#950101]'
+                                      }`}
+                                    >
+                                      <img
+                                        src={item.src}
+                                        alt={`${project.title} - ${item.label}`}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover object-top"
+                                      />
+                                      <span className="absolute inset-x-0 bottom-0 px-1.5 py-0.5 bg-black/80 text-[9px] font-mono text-zinc-200 truncate">
+                                        {item.label}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
                           <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans">
                             {project.description}
                           </p>
@@ -603,15 +622,29 @@ export default function ProjectsSection() {
                             </ul>
                           </div>
 
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {project.tech.map((t) => (
-                              <span
-                                key={t}
-                                className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#3D0000]/30 text-zinc-300 border border-[#3D0000]"
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div className="flex flex-wrap gap-1.5">
+                              {project.tech.map((t) => (
+                                <span
+                                  key={t}
+                                  className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#3D0000]/30 text-zinc-300 border border-[#3D0000]"
+                                >
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF0000] hover:bg-[#d60000] text-white text-[11px] font-mono font-bold transition-colors shrink-0"
                               >
-                                {t}
-                              </span>
-                            ))}
+                                <span>{project.liveUrlLabel || 'Live Demo'}</span>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </a>
+                            )}
                           </div>
                         </motion.div>
                       )}
