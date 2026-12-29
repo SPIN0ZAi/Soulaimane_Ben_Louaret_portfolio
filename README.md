@@ -41,8 +41,8 @@ A high-performance, dark-themed personal developer portfolio showcasing low-leve
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/SPIN0ZAi/Soulaimane_Ben_Louaret_portolio.git
-   cd Soulaimane_Ben_Louaret_portolio
+   git clone https://github.com/SPIN0ZAi/Soulaimane_Ben_Louaret_portfolio.git
+   cd Soulaimane_Ben_Louaret_portfolio
    ```
 
 2. **Install dependencies**
