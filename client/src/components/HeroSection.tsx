@@ -107,9 +107,6 @@ export default function HeroSection() {
                 <span className="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-[#FF0000]" />
                 {hero.headlineCropWord || 'Ideas'}
               </span>{' '}
-              {hero.headlineSuffix.split('\n')[0] || 'Into'}
-              <br />
-              {hero.headlineSuffix.split('\n')[1] || hero.headlineSuffix.replace(/^Into\s*/, '') || 'Digital Reality'}
               {headlineLine1End}
               {headlineLine2 && (
                 <>

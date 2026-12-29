@@ -926,6 +926,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
           hero: {
             ...defaultPortfolioData.hero,
             ...(parsed.hero || {}),
+            bio:
+              !parsed.hero?.bio || parsed.hero.bio.includes('60+ stars')
+                ? defaultPortfolioData.hero.bio
+                : parsed.hero.bio,
             metrics: hasAuditProjects ? (parsed.hero?.metrics || defaultPortfolioData.hero.metrics) : defaultPortfolioData.hero.metrics,
             avatarUrl: migrateAvatar(parsed.hero?.avatarUrl),
             outlineText: parsed.hero?.outlineText || 'SOULAIMANE',
