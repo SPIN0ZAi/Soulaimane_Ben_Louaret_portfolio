@@ -72,7 +72,7 @@ export default function CtaBanner() {
             {/* Right Side: 3D Character Popping Up */}
             <div className="lg:col-span-4 relative hidden lg:flex items-end justify-center">
               <motion.img
-                src={cta.avatarUrl || data.hero.avatarUrl || "/images/soulaimane-3d.png?v=2"}
+                src={cta.avatarUrl || data.hero.avatarUrl || "/images/soulaimane-3d.png?v=3"}
                 alt="3D Avatar"
                 className="w-72 h-auto object-contain filter drop-shadow-[0_15px_30px_rgba(255,0,0,0.3)] select-none"
                 animate={{ y: [0, -6, 0] }}

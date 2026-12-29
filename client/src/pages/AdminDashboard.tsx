@@ -641,13 +641,13 @@ export default function AdminDashboard() {
                       value={data.hero.avatarUrl}
                       onChange={(e) => updateHero({ avatarUrl: e.target.value })}
                       className="bg-black border-[#3D0000] text-white text-xs font-mono"
-                      placeholder="/images/soulaimane-3d.png?v=2 or https://..."
+                      placeholder="/images/soulaimane-3d.png?v=3 or https://..."
                     />
                     <div className="flex flex-wrap gap-2 text-[10px] font-mono">
                       <span className="text-zinc-500">Quick Presets:</span>
                       <button
                         type="button"
-                        onClick={() => updateHero({ avatarUrl: '/images/soulaimane-3d.png?v=2' })}
+                        onClick={() => updateHero({ avatarUrl: '/images/soulaimane-3d.png?v=3' })}
                         className="text-[#FF0000] underline"
                       >
                         Transparent 3D Avatar

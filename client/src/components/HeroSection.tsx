@@ -107,6 +107,9 @@ export default function HeroSection() {
                 <span className="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-[#FF0000]" />
                 {hero.headlineCropWord || 'Ideas'}
               </span>{' '}
+              {hero.headlineSuffix.split('\n')[0] || 'Into'}
+              <br />
+              {hero.headlineSuffix.split('\n')[1] || hero.headlineSuffix.replace(/^Into\s*/, '') || 'Digital Reality'}
               {headlineLine1End}
               {headlineLine2 && (
                 <>
@@ -173,7 +176,7 @@ export default function HeroSection() {
               className="relative z-10 w-full max-w-[340px] sm:max-w-[400px] flex items-center justify-center"
             >
               <motion.img
-                src={hero.avatarUrl || '/images/soulaimane-3d.png?v=2'}
+                src={hero.avatarUrl || '/images/soulaimane-3d.png?v=3'}
                 alt={`${hero.fullName} 3D Character`}
                 className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(255,0,0,0.25)]"
                 animate={{

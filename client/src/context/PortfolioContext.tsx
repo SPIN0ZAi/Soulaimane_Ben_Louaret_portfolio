@@ -165,7 +165,7 @@ export const defaultPortfolioData: PortfolioData = {
     headlineCropWord: 'Ideas',
     headlineSuffix: 'Into Digital Reality',
     bio: 'I am Soulaimane Ben Louaret, a 3rd-year Computer Science student at Universidad de Castilla-La Mancha (ESII Albacete). Having cleared 100% of coursework in Years 1 & 2, I engineer high-performance systems tools, reverse-engineer Nintendo Switch archives (nup-extractor · 60+ stars), and craft modern full-stack web platforms (FrameVault).',
-    avatarUrl: '/images/soulaimane-3d.png?v=2',
+    avatarUrl: '/images/soulaimane-3d.png?v=3',
     metrics: [
       {
         id: 'metric-1',
@@ -690,7 +690,7 @@ export const defaultPortfolioData: PortfolioData = {
     titleHighlight: "Something Amazing",
     subtitle: "Whether you have an internship opportunity, a systems challenge, or an innovative full-stack project in mind, I am ready to build with you.",
     buttonText: "Send",
-    avatarUrl: "/images/soulaimane-3d.png?v=2"
+    avatarUrl: "/images/soulaimane-3d.png?v=3"
   },
   contact: {
     title: "Let's Talk About Your Idea",
@@ -795,6 +795,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
           }));
         }
 
+        const migrateAvatar = (url?: string) =>
+          !url || url === '/images/soulaimane-3d.png' || url === '/images/soulaimane-3d.png?v=2'
+            ? '/images/soulaimane-3d.png?v=3'
+            : url;
+
         return {
           ...defaultPortfolioData,
           ...parsed,
@@ -802,7 +807,13 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
           hero: {
             ...defaultPortfolioData.hero,
             ...(parsed.hero || {}),
+            avatarUrl: migrateAvatar(parsed.hero?.avatarUrl),
             outlineText: parsed.hero?.outlineText || 'SOULAIMANE',
+          },
+          cta: {
+            ...defaultPortfolioData.cta,
+            ...(parsed.cta || {}),
+            avatarUrl: migrateAvatar(parsed.cta?.avatarUrl),
           }
         };
       }
