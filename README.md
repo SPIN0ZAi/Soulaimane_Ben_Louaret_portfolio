@@ -1,6 +1,6 @@
 # Soulaimane Ben Louaret - Modern Developer Portfolio
 
-A high-performance, dark-themed personal developer portfolio showcasing low-level systems software, clean-room reverse engineering tools, and modern full-stack web applications. Built with React 18, Vite, Tailwind CSS, TypeScript, and an Express backend API.
+A high-performance, dark-themed personal developer portfolio showcasing low-level systems software, clean-room reverse engineering tools, and modern full-stack web applications. Full-stack monorepo (`client/` React 18 + Vite + Tailwind + TypeScript, `server/` Express + TypeScript API, `api/` serverless entry, `shared/` schemas).
 
 ![Soulaimane Ben Louaret Portfolio Preview](./portfolio-preview.png)
 
@@ -41,8 +41,8 @@ A high-performance, dark-themed personal developer portfolio showcasing low-leve
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/soulaimane/portfolio-backend.git
-   cd portfolio-backend
+   git clone https://github.com/SPIN0ZAi/Soulaimane_Ben_Louaret_portolio.git
+   cd Soulaimane_Ben_Louaret_portolio
    ```
 
 2. **Install dependencies**
