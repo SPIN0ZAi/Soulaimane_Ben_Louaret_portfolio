@@ -32,19 +32,20 @@ const fallbackAcademicYears: AcademicYear[] = [
     id: 'year-3',
     year: '2026-27',
     title: 'Year 3: Advanced Systems, Architecture & AI',
-    status: 'in-progress',
-    statusLabel: 'Current Year · In Progress',
+    status: 'passed',
+    statusLabel: 'Passed · 1st Semester & Enrolled (2026–27)',
     institution: 'Escuela Superior de Ingeniería Informática (ESII) · UCLM',
     location: 'Albacete, Spain',
-    description: 'Current 3rd-year coursework focusing on distributed architectures, intelligent systems and heuristic AI, advanced algorithm design, and human-computer interaction.',
+    description: '3rd-year Computer Science curriculum (10 subjects/year). 1st Semester covers Computer Architecture, Software Engineering II, Human-Computer Interaction I, Intelligent Systems, and Distributed Systems, followed by 2nd Semester coursework in Algorithm Design, Knowledge-Based Systems, and Professional Aspects of Computing.',
     subjects: [
-      { name: 'Intelligent Systems', theme: 'AI', tag: 'AI & Heuristics' },
-      { name: 'Distributed Systems', theme: 'Networks', tag: 'Distributed Tech' },
-      { name: 'Computer Architecture', theme: 'Systems', tag: 'Advanced Arch' },
-      { name: 'Algorithm Design', theme: 'Programming', tag: 'Advanced Algos' },
-      { name: 'Software Engineering II', theme: 'Programming', tag: 'Engineering' },
-      { name: 'Human-Computer Interaction I', theme: 'AI', tag: 'UI / UX' },
-      { name: 'Professional Aspects of Computing', theme: 'Management', tag: 'Ethics & Law' },
+      { name: 'Computer Architecture', theme: 'Systems', tag: '1st Sem' },
+      { name: 'Software Engineering II', theme: 'Programming', tag: '1st Sem' },
+      { name: 'Human-Computer Interaction I', theme: 'AI', tag: '1st Sem' },
+      { name: 'Intelligent Systems', theme: 'AI', tag: '1st Sem' },
+      { name: 'Distributed Systems', theme: 'Networks', tag: '1st Sem' },
+      { name: 'Algorithm Design', theme: 'Programming', tag: '2nd Sem · Algos' },
+      { name: 'Knowledge-Based Systems', theme: 'AI', tag: '2nd Sem · AI' },
+      { name: 'Professional Aspects of Computing', theme: 'Management', tag: '2nd Sem · Ethics' },
     ],
   },
   {
@@ -52,21 +53,21 @@ const fallbackAcademicYears: AcademicYear[] = [
     year: '2025-26',
     title: 'Year 2: Core Systems, Algorithms & Engineering',
     status: 'passed',
-    statusLabel: 'Passed · 100% of Subjects Completed',
+    statusLabel: 'Passed · 10/10 Subjects Completed',
     institution: 'Escuela Superior de Ingeniería Informática (ESII) · UCLM',
     location: 'Albacete, Spain',
-    description: 'Successfully passed every single subject of the second year, mastering operating system kernels, concurrency, datapath organization, relational databases, and algorithm complexity.',
+    description: 'Successfully passed all 10 subjects of the second year consecutively with zero failures, mastering operating system kernels, concurrency, computer organization, databases, networks, and algorithm analysis.',
     subjects: [
-      { name: 'Operating Systems I', theme: 'Systems', tag: 'Kernels & Process' },
-      { name: 'Computer Organization', theme: 'Systems', tag: 'RISC-V Datapath' },
+      { name: 'Algorithms Analysis and Design', theme: 'Programming', tag: 'Big-O & Optimization' },
+      { name: 'Databases', theme: 'Programming', tag: 'SQL & Relational' },
       { name: 'Concurrent and Real-Time Programming', theme: 'Systems', tag: 'Threads & Sync' },
       { name: 'Data Structures', theme: 'Programming', tag: 'Trees, Graphs, Queues' },
-      { name: 'Algorithms Analysis and Design', theme: 'Programming', tag: 'Big-O & Optimization' },
-      { name: 'Databases', theme: 'Programming', tag: 'SQL & Relational Models' },
-      { name: 'Software Engineering I', theme: 'Programming', tag: 'UML & Lifecycles' },
-      { name: 'Computer Networks II', theme: 'Networks', tag: 'Routing & Protocols' },
       { name: 'Logic', theme: 'Math', tag: 'Formal Proofs & Boolean' },
-      { name: 'Statistics', theme: 'Math', tag: 'Probability & Regression' },
+      { name: 'Operating Systems I', theme: 'Systems', tag: 'Kernels & Process' },
+      { name: 'Computer Organization', theme: 'Systems', tag: 'RISC-V Datapath' },
+      { name: 'Computer Networks II', theme: 'Networks', tag: 'Routing & Protocols' },
+      { name: 'Software Engineering I', theme: 'Programming', tag: 'UML & Lifecycles' },
+      { name: 'Statistics', theme: 'Math', tag: 'Probability & Inference' },
     ],
   },
   {
@@ -74,21 +75,39 @@ const fallbackAcademicYears: AcademicYear[] = [
     year: '2024-25',
     title: 'Year 1: Foundations of Computing & Engineering',
     status: 'passed',
-    statusLabel: 'Passed · 100% of Subjects Completed',
+    statusLabel: 'Passed · 10/10 Subjects Completed',
     institution: 'Escuela Superior de Ingeniería Informática (ESII) · UCLM',
     location: 'Albacete, Spain',
-    description: 'Successfully passed all foundational first-year engineering coursework in calculus, discrete mathematics, digital hardware technology, networking fundamentals, and programming.',
+    description: 'Successfully passed all 10 foundational first-year engineering subjects in discrete mathematics, calculus, digital hardware technology, networking fundamentals, physics, and programming.',
     subjects: [
-      { name: 'Programming Fundamentals I', theme: 'Programming', tag: 'Intro to Code' },
-      { name: 'Programming Fundamentals II', theme: 'Programming', tag: 'OOP & Modular' },
-      { name: 'Computer Architecture Fundamentals', theme: 'Systems', tag: 'Hardware Basics' },
-      { name: 'Computer Technology (Tecnología de Computadores)', theme: 'Systems', tag: 'Digital Circuits' },
-      { name: 'Computer Networks I', theme: 'Networks', tag: 'Network Layers' },
-      { name: 'Information Systems', theme: 'Programming', tag: 'Data Flows' },
-      { name: 'Calculus and Numerical Methods', theme: 'Math', tag: 'Calculus' },
       { name: 'Algebra and Discrete Mathematics', theme: 'Math', tag: 'Discrete Math' },
-      { name: 'Physics for Computing Science', theme: 'Math', tag: 'Electromagnetism' },
-      { name: 'Business Management Fundamentals', theme: 'Management', tag: 'Economics' },
+      { name: 'Business Management Fundamentals', theme: 'Management', tag: 'Management' },
+      { name: 'Calculus and Numerical Methods', theme: 'Math', tag: 'Calculus' },
+      { name: 'Computer Architecture Fundamentals', theme: 'Systems', tag: 'Hardware Basics' },
+      { name: 'Computer Networks I', theme: 'Networks', tag: 'Network Layers' },
+      { name: 'Programming Fundamentals I', theme: 'Programming', tag: 'C Basics' },
+      { name: 'Information Systems', theme: 'Programming', tag: 'Data Flows' },
+      { name: 'Physics for Computing Science', theme: 'Systems', tag: 'Electromagnetism & Circuits' },
+      { name: 'Programming Fundamentals II', theme: 'Programming', tag: 'OOP & Modular' },
+      { name: 'Computer Technology', theme: 'Systems', tag: 'Digital Logic' },
+    ],
+  },
+  {
+    id: 'foundation-fst-tanger',
+    year: '2022-24',
+    title: 'Science & Technology Foundation (LST-MIPC)',
+    status: 'passed',
+    statusLabel: 'Completed · 2-Year Foundation',
+    institution: 'FST Tanger · Abdelmalek Essaadi University',
+    location: 'Tangier, Morocco',
+    description: 'Completed two intensive years of foundational university studies in Mathematics, Physics, Computer Science, and Engineering (LST-MIPC). Studying a broad and rigorous curriculum in Tangier gave me the strong academic base that enabled me to pass every single subject across Years 1 & 2 consecutively in Spain without failing a single course.',
+    subjects: [
+      { name: 'Calculus, Analysis & Linear Algebra', theme: 'Math', tag: 'MIPC Core' },
+      { name: 'Physics & Applied Mechanics', theme: 'Systems', tag: 'MIPC Core' },
+      { name: 'Algorithms & C Programming', theme: 'Programming', tag: 'CS Foundation' },
+      { name: 'Computer Architecture & Logic', theme: 'Systems', tag: 'Hardware' },
+      { name: 'Probability & Discrete Structures', theme: 'Math', tag: 'Mathematics' },
+      { name: 'Engineering & Scientific Methods', theme: 'Management', tag: '2-Year Foundation' },
     ],
   },
 ];
@@ -148,7 +167,7 @@ export default function EducationSection() {
             Education &amp; Coursework
           </h2>
           <p className="text-sm text-zinc-400">
-            Bachelor of Science in Computer Science at <span className="text-white font-semibold">Universidad de Castilla-La Mancha</span> (ESII Albacete). All subjects in Years 1 &amp; 2 completed and passed.
+            Bachelor of Science in Computer Science at <span className="text-white font-semibold">Universidad de Castilla-La Mancha</span> (ESII Albacete, 10 subjects/year), following a 2-year Science &amp; Technology foundation at <span className="text-white font-semibold">FST Tanger · Abdelmalek Essaadi University</span>. Passed Years 1 &amp; 2 consecutively with zero failed subjects.
           </p>
         </div>
 
@@ -160,7 +179,7 @@ export default function EducationSection() {
             </div>
             <div>
               <div className="font-heading font-black text-xl text-white">100% Passed</div>
-              <div className="text-xs text-zinc-400">Years 1 &amp; 2 Cleared (All Subjects)</div>
+              <div className="text-xs text-zinc-400">Years 1 &amp; 2 Cleared (20/20 Subjects)</div>
             </div>
           </div>
 
@@ -169,8 +188,8 @@ export default function EducationSection() {
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-heading font-black text-xl text-white">3rd Year Active</div>
-              <div className="text-xs text-zinc-400">2026–2027 Academic Year</div>
+              <div className="font-heading font-black text-xl text-white">3rd Year · 2026–27</div>
+              <div className="text-xs text-zinc-400">10 Subjects / Year · ESII UCLM</div>
             </div>
           </div>
 
@@ -179,8 +198,8 @@ export default function EducationSection() {
               <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-heading font-black text-xl text-white">ESII · UCLM</div>
-              <div className="text-xs text-zinc-400">Albacete Campus, Spain</div>
+              <div className="font-heading font-black text-xl text-white">FST Tanger → UCLM</div>
+              <div className="text-xs text-zinc-400">2 Yrs MIPC + B.Sc. Computer Science</div>
             </div>
           </div>
         </div>
